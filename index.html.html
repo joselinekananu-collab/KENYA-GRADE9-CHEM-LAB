@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade 9 Chemistry Lab</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#1b2430;--mu:#5d6b7c;--bd:#d5dde8;--ac:#1f7ae0;--ac2:#e8f1fd;--el:#1f7ae0;--nu:#e0533d;--ok:#1d9a57;--bad:#d33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#18222f;--tx:#e8eef6;--mu:#98a6b8;--bd:#2c3a4c;--ac:#5aa2ff;--ac2:#1d2f47;--el:#6db0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1620;--card:#18222f;--tx:#e8eef6;--mu:#98a6b8;--bd:#2c3a4c;--ac:#5aa2ff;--ac2:#1d2f47;--el:#6db0ff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 16px 6px}h1{font-size:20px;margin:0}header p{margin:2px 0 0;color:var(--mu);font-size:13px}
+nav{display:flex;gap:6px;padding:8px 16px;overflow-x:auto}
+nav button,.chip,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 13px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on,.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.btn{border-radius:8px}.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:6px 16px 30px;max-width:1000px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.card h3{margin:0 0 8px;font-size:15px}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0}.row b{flex:1}
+.row button{width:34px;height:34px;border-radius:8px;border:1px solid var(--bd);background:var(--ac2);color:var(--tx);font-size:18px;cursor:pointer}
+.val{min-width:28px;text-align:center;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}.kv span:nth-child(odd){color:var(--mu)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--ac2);color:var(--ac)}
+.note{font-size:13px;color:var(--mu)}.fb{margin-top:6px;font-weight:600}
+svg{max-width:100%;height:auto}
+.bar{height:16px;border-radius:5px;background:var(--ac2);overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.leg{font-size:12px;color:var(--mu);margin-top:4px}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.t{border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center;font-size:13px}
+.stage{height:70px;display:flex;align-items:center;justify-content:center}
+.blk{width:60px;height:40px;background:#9aa7b6;border-radius:4px;transition:transform .8s}
+.wire{height:6px;width:40px;background:#c98b4a;border-radius:3px;transition:width 1s}
+.bulb{width:34px;height:34px;border-radius:50%;background:#ffd84a;opacity:.12;transition:all .6s}
+.rod{width:110px;height:12px;background:var(--ac2);border-radius:6px;overflow:hidden}.rod i{display:block;height:100%;width:0;background:var(--nu)}
+input[type=range]{width:100%}ul{margin:4px 0 0;padding-left:18px}li{margin:2px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+.sec{display:none}.sec.on{display:block}
+</style></head><body>
+<header><h1>⚗️ Grade 9 Chemistry Lab</h1><p>Explore, experiment and observe — 1.1 Atom · 1.2 Metals &amp; Alloys · 1.3 Water Hardness</p></header>
+<nav id="nav"></nav>
+<main>
+<section class="sec" id="s0"><div class="grid">
+<div class="card"><h3>Atom builder</h3>
+<div id="ael"></div>
+<div class="chips" id="elchips"></div>
+<svg id="atom" viewBox="0 0 320 320" width="320"></svg>
+<label class="note"><input type="checkbox" id="dc"> Dot &amp; cross diagram (• inner shells, ✕ outer shell)</label>
+</div>
+<div><div class="card"><h3>Atom data</h3><div class="kv" id="ainfo"></div><p class="note" id="arule"></p></div>
+<div class="card" style="margin-top:12px"><h3>Challenge</h3><p id="chtext" class="note"></p><button class="btn p" id="chnew">New challenge</button> <button class="btn" id="chchk">Check my atom</button><div class="fb" id="chfb"></div></div></div>
+</div></section>
+
+<section class="sec" id="s1"><div class="grid">
+<div class="card"><h3>Choose a metal or alloy</h3><div class="chips" id="mchips"></div>
+<div id="mtitle" style="font-weight:700;font-size:17px"></div><div class="kv" id="mkv"></div>
+<h3 style="margin-top:10px">Composition</h3><div class="bar" id="mbar"></div><div class="leg" id="mleg"></div>
+<h3 style="margin-top:10px">Uses in daily life</h3><ul id="muse"></ul></div>
+<div class="card"><h3>Property tests</h3><p class="note">Click each test. Results depend on the selected material.</p>
+<div class="tests">
+<div class="t"><b>Malleable?</b><div class="stage"><div class="blk" id="t0"></div></div><button class="btn" onclick="run(0)">Hammer</button></div>
+<div class="t"><b>Ductile?</b><div class="stage"><div class="wire" id="t1"></div></div><button class="btn" onclick="run(1)">Draw wire</button></div>
+<div class="t"><b>Electrical</b><div class="stage"><div class="bulb" id="t2"></div></div><button class="btn" onclick="run(2)">Circuit</button></div>
+<div class="t"><b>Thermal</b><div class="stage"><div class="rod"><i id="t3"></i></div></div><button class="btn" onclick="run(3)">Heat one end</button></div>
+</div><div class="fb" id="tres"></div>
+<p class="note">Most metals are solid at room temperature; mercury is the exception (liquid).</p></div>
+<div class="card" style="grid-column:1/-1"><h3>Rusting lab — iron nails after <span id="dayv">0</span> day(s)</h3>
+<input type="range" id="day" min="0" max="14" value="0"><svg id="rust" viewBox="0 0 600 170" width="600"></svg>
+<div class="two"><div><b>Conditions needed:</b> iron + oxygen (air) + water. Salt speeds rusting up. Rust is hydrated iron(III) oxide — it flakes off and weakens the metal.</div>
+<div><b>Prevention:</b><ul><li>Painting, oiling or greasing</li><li>Galvanising (coating with zinc)</li><li>Plating with tin/chromium</li><li>Using stainless steel</li></ul></div></div></div>
+</div></section>
+
+<section class="sec" id="s2"><div class="grid">
+<div class="card"><h3>Water sample</h3><div class="chips" id="wchips"></div>
+<svg id="beaker" viewBox="0 0 260 200" width="260"></svg>
+<div class="row"><button class="btn p" id="soap">Add soap drop 🧼</button><button class="btn" id="wreset">Reset sample</button></div>
+<div class="fb" id="wfb"></div></div>
+<div class="card"><h3>Hardness meter</h3>
+<div class="bar" style="height:22px"><i id="hbar" style="background:var(--ac)"></i></div>
+<div class="kv" style="margin-top:8px" id="winfo"></div>
+<h3 style="margin-top:12px">Soften the water</h3>
+<div class="chips"><button class="chip" onclick="soften('boil')">♨ Boil it</button><button class="chip" onclick="soften('soda')">Add washing soda</button><button class="chip" onclick="soften('ion')">Ion-exchange resin</button><button class="chip" onclick="soften('dist')">Distil it</button></div>
+<div class="note" id="smsg">Test the water with soap first, then try a softening method and test again.</div>
+<div class="note">Kettle scale: <b id="scale">none</b></div></div>
+<div class="card"><h3>Physical properties of pure water</h3><ul><li>Colour: colourless</li><li>Taste: tasteless</li><li>Odour: odourless</li><li>Boiling point: 100 °C at sea level (lower at high altitude)</li><li>Impurities raise the boiling point slightly</li></ul></div>
+<div class="card"><h3>Hard vs soft water</h3><p class="note"><b>Soft water</b> lathers easily with soap. <b>Hard water</b> contains dissolved calcium and magnesium salts, so soap forms grey <b>scum</b> before it lathers.</p>
+<ul><li><b>Temporary</b> hardness (hydrogencarbonates) — removed by boiling</li><li><b>Permanent</b> hardness (sulfates, chlorides) — needs washing soda or ion exchange</li></ul></div>
+<div class="card"><h3>Hard water: pros &amp; cons</h3><div class="two"><div><b style="color:var(--ok)">Pros</b><ul><li>Calcium helps bones and teeth</li><li>Tastes pleasant</li><li>Less likely to dissolve lead from pipes</li></ul></div><div><b style="color:var(--bad)">Cons</b><ul><li>Wastes soap, makes scum</li><li>Scale blocks pipes and kettles</li><li>Uses more fuel to heat</li></ul></div></div></div>
+<div class="card"><h3>Soft water: pros &amp; cons</h3><div class="two"><div><b style="color:var(--ok)">Pros</b><ul><li>Lathers easily, saves soap</li><li>No scale in pipes</li><li>Better for washing fabrics</li></ul></div><div><b style="color:var(--bad)">Cons</b><ul><li>Fewer minerals for health</li><li>Can taste flat</li><li>Can corrode pipes</li></ul></div></div></div>
+</div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const tabs=['⚛ Structure of the Atom','🔩 Metals & Alloys','💧 Water Hardness'];
+tabs.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(i);$('#nav').appendChild(b)});
+function show(i){document.querySelectorAll('.sec').forEach((s,j)=>s.classList.toggle('on',i==j));document.querySelectorAll('#nav button').forEach((b,j)=>b.classList.toggle('on',i==j));try{location.hash='t'+i}catch(e){}}
+
+/* ---------- ATOM ---------- */
+const EL=[['H','Hydrogen',1],['He','Helium',4],['Li','Lithium',7],['Be','Beryllium',9],['B','Boron',11],['C','Carbon',12],['N','Nitrogen',14],['O','Oxygen',16],['F','Fluorine',19],['Ne','Neon',20],['Na','Sodium',23],['Mg','Magnesium',24],['Al','Aluminium',27],['Si','Silicon',28],['P','Phosphorus',31],['S','Sulfur',32],['Cl','Chlorine',35],['Ar','Argon',40],['K','Potassium',39],['Ca','Calcium',40]];
+const METAL=new Set(['Li','Be','Na','Mg','Al','K','Ca']);
+const A={p:6,n:6,e:6};let target=null;
+function arr(e){const c=[2,8,8,2],r=[];for(const m of c){const k=Math.min(m,e);if(k>0)r.push(k);e-=k;if(e<=0)break}return r}
+function chg(k,d){const lim={p:[1,20],n:[0,25],e:[0,20]}[k];A[k]=Math.max(lim[0],Math.min(lim[1],A[k]+d));drawAtom()}
+function setEl(z){A.p=z;A.n=EL[z-1][2]-z;A.e=z;drawAtom()}
+function drawAtom(){
+ const sh=arr(A.e),R=[46,78,110,142],dc=$('#dc').checked;let s='<circle cx="160" cy="160" r="150" fill="none"/>';
+ sh.forEach((k,i)=>{s+=`<circle cx="160" cy="160" r="${R[i]}" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;
+  for(let j=0;j<k;j++){const a=2*Math.PI*j/k-Math.PI/2+i*.4,x=160+R[i]*Math.cos(a),y=160+R[i]*Math.sin(a);
+   s+=dc&&i==sh.length-1?`<path d="M${x-4} ${y-4}l8 8m0-8l-8 8" stroke="var(--nu)" stroke-width="2.4"/>`:`<circle cx="${x}" cy="${y}" r="5" fill="var(--el)"/>`}});
+ s+=`<circle cx="160" cy="160" r="26" fill="var(--nu)" opacity=".9"/><text x="160" y="157" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${A.p}p⁺</text><text x="160" y="171" text-anchor="middle" fill="#fff" font-size="11">${A.n}n⁰</text>`;
+ $('#atom').innerHTML=s;
+ const f=(l,k,c)=>`<div class="row"><b>${l}</b><button onclick="chg('${k}',-1)">−</button><span class="val" style="color:${c}">${A[k]}</span><button onclick="chg('${k}',1)">+</button></div>`;
+ $('#ael').innerHTML=f('Protons (+)','p','var(--nu)')+f('Neutrons (0)','n','var(--mu)')+f('Electrons (−)','e','var(--el)');
+ const el=EL[A.p-1],q=A.p-A.e,m=A.p+A.n,v=sh[sh.length-1]||0,met=METAL.has(el[0]);
+ const ion=q?`${el[0]}${Math.abs(q)>1?Math.abs(q):''}${q>0?'+':'−'} ion`:'neutral atom';
+ $('#ainfo').innerHTML=`<span>Element</span><span><b>${el[1]} (${el[0]})</b></span><span>Atomic number</span><span>${A.p} (= protons)</span><span>Mass number</span><span>${A.p} + ${A.n} = <b>${m}</b></span><span>Charge</span><span>${q>0?'+':''}${q} → ${ion}</span><span>Electron arrangement</span><span><b>${sh.join(', ')||'—'}</b></span><span>Outer electrons</span><span>${v}</span><span>Classification</span><span><span class="tag">${met?'Metal':'Non-metal'}</span></span>`;
+ $('#arule').textContent=(met?'Metals have 1–3 outer electrons and tend to lose them.':v==8||(A.p==2)?'Full outer shell — a stable noble gas.':'Non-metals usually have 4–7 outer electrons and tend to gain electrons.')+(m!=el[2]?` Common ${el[1]} has mass number ${el[2]}; yours is an isotope.`:'')+(q?'':' Protons = electrons, so the atom is neutral.');
+ document.querySelectorAll('#elchips .chip').forEach((c,i)=>c.classList.toggle('on',i+1==A.p));
+}
+EL.forEach((e,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=e[0];b.title=e[1];b.onclick=()=>setEl(i+1);$('#elchips').appendChild(b)});
+$('#dc').onchange=drawAtom;
+function newCh(){target=Math.floor(Math.random()*20)+1;const e=EL[target-1];$('#chtext').textContent=`Build a neutral atom of ${e[1]} with mass number ${e[2]}. (Hint: neutrons = mass number − atomic number.)`;$('#chfb').textContent=''}
+$('#chnew').onclick=newCh;
+$('#chchk').onclick=()=>{const e=EL[target-1],ok=A.p==target&&A.p+A.n==e[2]&&A.e==target;$('#chfb').style.color=ok?'var(--ok)':'var(--bad)';$('#chfb').textContent=ok?`✔ Correct! Arrangement: ${arr(A.e).join(', ')}`:`✘ Not yet. Check protons = ${target}, neutrons = ${e[2]-target}, electrons = ${target}.`}
+newCh();drawAtom();
+
+/* ---------- METALS ---------- */
+const C={Cu:'#c98b4a',Zn:'#9fb0c4',Sn:'#b9c0c8',Fe:'#6f7d8c',C:'#333',Cr:'#7fc4c0',Ni:'#d8c58a',Al:'#b8c6d6',Mg:'#e7a1a1',Mn:'#a67fbf',Au:'#e8c13a',Ag:'#cfd6de',Na:'#e9b44c'};
+const M={
+ Sodium:{t:'Metal',st:'Solid (soft)',r:[2,3,4,3],u:['Street lamps (sodium vapour)','Making sodium compounds e.g. soap, salt'],c:[['Na',100]]},
+ Magnesium:{t:'Metal',st:'Solid',r:[3,3,4,4],u:['Flares and fireworks','Alloys, antacid medicine'],c:[['Mg',100]]},
+ Aluminium:{t:'Metal',st:'Solid',r:[4,4,4,4],u:['Cooking pots and foil','Overhead power cables','Window frames'],c:[['Al',100]]},
+ Copper:{t:'Metal',st:'Solid',r:[5,4,5,5],u:['Electrical wires','Water pipes','Cooking utensils'],c:[['Cu',100]]},
+ Iron:{t:'Metal',st:'Solid',r:[3,3,3,3],u:['Nails, gates, grills','Making steel'],c:[['Fe',100]]},
+ Gold:{t:'Metal',st:'Solid',r:[5,5,4,4],u:['Jewellery','Electronics contacts'],c:[['Au',100]]},
+ Silver:{t:'Metal',st:'Solid',r:[5,5,5,5],u:['Jewellery, coins and cutlery','Mirrors'],c:[['Ag',100]]},
+ Brass:{t:'Alloy',st:'Solid',r:[4,4,3,3],u:['Door handles, taps','Musical instruments','Locks'],c:[['Cu',65],['Zn',35]]},
+ Steel:{t:'Alloy',st:'Solid',r:[3,3,2,2],u:['Buildings and bridges','Vehicles','Tools and machines'],c:[['Fe',99.5],['C',.5]]},
+ Bronze:{t:'Alloy',st:'Solid',r:[2,3,3,3],u:['Statues and medals','Bells','Ship propellers'],c:[['Cu',90],['Sn',10]]},
+ Duralumin:{t:'Alloy',st:'Solid',r:[3,3,3,3],u:['Aircraft bodies','Bicycle frames','Light vehicle parts'],c:[['Al',95],['Cu',4],['Mg',.5],['Mn',.5]]},
+ 'Stainless steel':{t:'Alloy',st:'Solid',r:[3,3,2,2],u:['Kitchen sinks and cutlery','Surgical instruments','Does not rust easily'],c:[['Fe',74],['Cr',18],['Ni',8]]}};
+let cur='Copper';
+Object.keys(M).forEach(k=>{const b=document.createElement('button');b.className='chip';b.textContent=k;b.onclick=()=>{cur=k;renderM()};$('#mchips').appendChild(b)});
+const lv=n=>['—','Very poor','Poor','Fair','Good','Excellent'][n];
+function renderM(){const m=M[cur];
+ document.querySelectorAll('#mchips .chip').forEach(c=>c.classList.toggle('on',c.textContent==cur));
+ $('#mtitle').innerHTML=`${cur} <span class="tag">${m.t}</span>`;
+ $('#mkv').innerHTML=`<span>State at room temp</span><span>${m.st}</span><span>Ductility</span><span>${lv(m.r[0])}</span><span>Malleability</span><span>${lv(m.r[1])}</span><span>Electrical conductivity</span><span>${lv(m.r[2])}</span><span>Thermal conductivity</span><span>${lv(m.r[3])}</span>`;
+ $('#mbar').innerHTML=m.c.map(x=>`<i style="width:${x[1]}%;background:${C[x[0]]}"></i>`).join('');
+ $('#mleg').textContent=m.c.map(x=>`${x[0]} ${x[1]}%`).join(' · ')+(m.t=='Alloy'?' (approximate)':'');
+ $('#muse').innerHTML=m.u.map(u=>`<li>${u}</li>`).join('');
+ ['t0','t1','t2','t3'].forEach(id=>{const e=$('#'+id);e.style.transition='none';if(id=='t0')e.style.transform='';if(id=='t1')e.style.width='40px';if(id=='t2'){e.style.opacity='.12';e.style.boxShadow='none'}if(id=='t3')e.style.width='0'});
+ $('#tres').textContent='';}
+function run(k){const r=M[cur].r[k],e=$('#t'+k);e.style.transition='';void e.offsetWidth;
+ if(k==0){e.style.transform=`scale(${1+.12*r},${1-.13*r})`;$('#tres').textContent=`${cur}: hammered flat — malleability ${lv(r).toLowerCase()}.`}
+ if(k==1){e.style.width=(40+r*18)+'px';$('#tres').textContent=`${cur}: drawn into wire — ductility ${lv(r).toLowerCase()}.`}
+ if(k==2){e.style.opacity=.15+r*.17;e.style.boxShadow=`0 0 ${r*7}px ${r*2}px #ffd84a`;$('#tres').textContent=`${cur}: bulb brightness shows ${lv(r).toLowerCase()} electrical conductivity.`}
+ if(k==3){e.style.transition=`width ${(6-r)*.9}s linear`;e.style.width='100%';$('#tres').textContent=`${cur}: heat travels ${r>=4?'quickly':'slowly'} along the rod — thermal conductivity ${lv(r).toLowerCase()}.`}}
+$('#day').oninput=drawRust;
+function drawRust(){const d=+$('#day').value;$('#dayv').textContent=d;
+ const T=[['Dry air','(CaCl₂ drying agent)',0],['Boiled water + oil','(no air)',0],['Water + air','',.5],['Salty water + air','',1],['Painted nail','(damp air)',0]];
+ let s='';T.forEach((t,i)=>{const x=20+i*115,ro=Math.min(1,t[2]*d/10);
+ s+=`<rect x="${x}" y="10" width="80" height="105" rx="10" fill="none" stroke="var(--bd)" stroke-width="2"/>`;
+ if(i>=2||i==1)s+=`<rect x="${x+2}" y="${i==1?36:48}" width="76" height="${i==1?77:65}" fill="#7bb8ee" opacity="${i==3?.5:.35}"/>`;
+ if(i==1)s+=`<rect x="${x+2}" y="26" width="76" height="10" fill="#e8c13a" opacity=".6"/>`;
+ s+=`<rect x="${x+36}" y="30" width="8" height="75" rx="3" fill="${i==4?'#3b7bd8':'#8d99a8'}"/><rect x="${x+36}" y="30" width="8" height="75" rx="3" fill="#b5541f" opacity="${ro}"/>`;
+ s+=`<text x="${x+40}" y="132" text-anchor="middle" font-size="12" fill="var(--tx)">${t[0]}</text><text x="${x+40}" y="147" text-anchor="middle" font-size="10" fill="var(--mu)">${t[1]}</text><text x="${x+40}" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="${ro>.05?'#b5541f':'var(--ok)'}">${ro>.6?'Heavy rust':ro>.05?'Rusting':'No rust'}</text>`});
+ $('#rust').innerHTML=s}
+
+/* ---------- WATER ---------- */
+const WS=[['Rain water',10,.5],['Tap water',80,.5],['Borehole',250,.6],['Limestone spring',400,.7]];
+let W={i:1,h:80,drops:0,scale:0};
+WS.forEach((w,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=w[0];b.onclick=()=>pick(i);$('#wchips').appendChild(b)});
+function pick(i){W={i,h:WS[i][1],drops:0,scale:0};$('#smsg').textContent='Test the water with soap first, then try a softening method and test again.';drawW()}
+function soften(m){const t=WS[W.i][2];W.drops=0;
+ if(m=='boil'){const rem=W.h*t;W.scale+=rem;W.h-=rem;$('#smsg').textContent='Boiling removes only temporary hardness: Ca(HCO₃)₂ → CaCO₃ (scale) + H₂O + CO₂. Permanent hardness remains.'}
+ if(m=='soda'){W.h=Math.min(W.h,5);$('#smsg').textContent='Washing soda (Na₂CO₃) precipitates Ca²⁺ and Mg²⁺ as insoluble carbonates — removes temporary and permanent hardness.'}
+ if(m=='ion'){W.h=Math.min(W.h,3);$('#smsg').textContent='Ion-exchange resin swaps Ca²⁺ and Mg²⁺ for sodium ions — removes both kinds of hardness.'}
+ if(m=='dist'){W.h=0;$('#smsg').textContent='Distillation leaves all dissolved salts behind. Very pure, but slow, costly and tastes flat.'}
+ drawW()}
+$('#soap').onclick=()=>{W.drops++;drawW()};$('#wreset').onclick=()=>pick(W.i);
+function drawW(){const need=Math.ceil(W.h/20),sc=Math.min(W.drops,need),lath=Math.max(0,W.drops-need);
+ document.querySelectorAll('#wchips .chip').forEach((c,i)=>c.classList.toggle('on',i==W.i));
+ let s='<path d="M60 30v140q0 14 14 14h112q14 0 14-14V30" fill="none" stroke="var(--tx)" stroke-width="3"/><rect x="63" y="70" width="134" height="112" rx="8" fill="#7bb8ee" opacity=".4"/>';
+ for(let i=0;i<Math.min(sc,20)&&need>0;i++)s+=`<circle cx="${80+(i*37)%100}" cy="${95+(i*53)%70}" r="${3+(i%3)}" fill="#8a8f96" opacity="${.35+.5*sc/Math.max(need,1)}"/>`;
+ for(let i=0;i<Math.min(lath*3,40);i++)s+=`<circle cx="${72+(i*29)%116}" cy="${68-Math.floor(i/6)*5+(i%3)*2}" r="${6+(i%3)*2}" fill="#fff" stroke="#cfe3f7"/>`;
+ $('#beaker').innerHTML=s;
+ $('#wfb').textContent=W.drops==0?'Add soap drops and watch.':lath>0?`🫧 Lather! ${W.drops} drops used (${need} wasted making scum).`:need==0?'':`Grey scum forms — no lather yet (${W.drops}/${need} drops used on scum).`;
+ if(W.h<1&&W.drops>0)$('#wfb').textContent=`🫧 Instant lather — soft water. ${W.drops} drop(s).`;
+ $('#hbar').style.width=Math.min(100,W.h/4)+'%';
+ const cl=W.h<60?'Soft':W.h<120?'Moderately hard':W.h<180?'Hard':'Very hard';
+ $('#winfo').innerHTML=`<span>Sample</span><span>${WS[W.i][0]}</span><span>Hardness</span><span><b>${Math.round(W.h)} mg/L</b> <span class="tag">${cl}</span></span><span>Soap drops to lather</span><span>${need}</span><span>Boiling point</span><span>≈ ${(100+W.h*.0003).toFixed(2)} °C (at sea level)</span>`;
+ $('#scale').textContent=W.scale<1?'none':W.scale<60?'a thin layer':'thick, furry layer'}
+show(+(location.hash||'#t0').replace('#t','')||0);renderM();drawRust();pick(1);
+</script></body></html>
